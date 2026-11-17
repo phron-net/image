@@ -1,6 +1,8 @@
 /**
  * `next/image` loader for public sources. It runs in the browser, so it holds no signing key
  * and builds the unsigned public URL itself.
+ *
+ * @module @phron/image/next
  */
 
 // The one URL builder written outside the Rust core, because the native addon cannot load in a
