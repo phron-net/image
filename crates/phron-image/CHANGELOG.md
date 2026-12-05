@@ -1,5 +1,11 @@
 # phron-image
 
+## 0.3.2 — 2026-12-05
+
+### Changed
+
+- [b215fb1](https://github.com/phron-net/image/commit/b215fb1a5934c71f0544ebc581ce4a4235d50905) The library reference reads for the people who call the library: the crate overview, the options module and `@phron/image/next` no longer carry notes for this repository's contributors (test files, a design record, a server constant). — Thanks @envoi-zonhoren!
+
 ## 0.3.1 — 2026-11-17
 
 ### Added
