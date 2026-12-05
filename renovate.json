@@ -1,4 +1,11 @@
 {
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
-  "extends": ["github>zonhoren/renovate-config"]
+  "extends": ["github>zonhoren/renovate-config"],
+  "packageRules": [
+    {
+      "description": "emnapi has its own pull request: @napi-rs/wasm-runtime declares the emnapi versions it accepts as peers, and an emnapi release ahead of that range breaks the WebAssembly build (2.0.0-beta.5 against wasm-runtime 1.2.7, whose range ends at beta.3: 'this.bridge.setLastError is not a function' in workerd). On its own, an emnapi bump waits for a wasm-runtime release without holding back the other updates.",
+      "matchPackageNames": ["emnapi", "@emnapi/core", "@emnapi/runtime"],
+      "groupName": "emnapi"
+    }
+  ]
 }
