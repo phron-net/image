@@ -1,14 +1,14 @@
 //! Build and sign Phron Image URLs.
 //!
-//! This crate is the single implementation of the URL format for every language binding in this
-//! repository (Node today; Python and Go later). It does no I/O and holds no state: every
-//! function takes its inputs and returns a string or an [`Error`].
+//! It does no I/O and holds no state: every function takes its inputs and returns a string or an
+//! [`Error`].
 //!
 //! The server verifies a signature as the base64url (no padding) HMAC-SHA256 of the hex-decoded
 //! salt followed by the signed path exactly as sent, keyed with the hex-decoded key. The signed
 //! path keeps its leading slash. `exp:<unix seconds>` is part of the signed path.
-//!
-//! `conformance/vectors.json` pins the output for a set of inputs; every binding runs it.
+
+// This crate is the one implementation of the URL format; each language package calls it.
+// `conformance/vectors.json` pins the output for a set of inputs, and every package runs it.
 
 use base64::Engine as _;
 use base64::engine::general_purpose::URL_SAFE_NO_PAD;

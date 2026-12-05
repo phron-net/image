@@ -1,6 +1,6 @@
 //! Typed helpers for the common processing options. Each returns the option as a string, so
-//! they mix freely with raw strings in an options list. They stay inside the server's option
-//! allow-list (`ALLOWED_OPTIONS` on the server); anything else goes through [`raw`].
+//! they mix freely with raw strings in an options list. Each is an option the server accepts;
+//! for any other option, use [`raw`].
 
 use crate::{Error, Result};
 
