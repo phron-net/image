@@ -66,12 +66,12 @@
     "prepublishOnly": "napi prepublish -t npm --no-gh-release"
   },
   "devDependencies": {
-    "@emnapi/core": "2.0.0-beta.3",
-    "@emnapi/runtime": "2.0.0-beta.3",
+    "@emnapi/core": "2.0.0-beta.6",
+    "@emnapi/runtime": "2.0.0-beta.6",
     "@napi-rs/cli": "3.11.1",
     "@napi-rs/wasm-runtime": "1.2.7",
     "@types/node": "26.6.11",
-    "emnapi": "2.0.0-beta.3",
+    "emnapi": "2.0.0-beta.6",
     "esbuild": "0.28.2",
     "miniflare": "4.20260730.0",
     "typescript": "7.1.0-dev.20261202.1",
