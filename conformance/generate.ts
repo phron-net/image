@@ -43,7 +43,7 @@ const signCases: SignCase[] = (
   ] as SignCase[]
 ).map((c) => {
   const signedPath = path(
-    [...c.options, ...(c.expiresAt ? [`exp:${c.expiresAt}`] : [])],
+    [...c.options, ...(c.expiresAt !== undefined ? [`exp:${c.expiresAt}`] : [])],
     c.path,
     c.format,
   );
