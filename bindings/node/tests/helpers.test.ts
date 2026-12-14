@@ -24,9 +24,9 @@ describe("srcset", () => {
 
 describe("next publicLoader", () => {
   it("builds public urls and ignores quality", () => {
-    const loader = publicLoader({ label: "acme", preset: "card", format: "webp" });
+    const loader = publicLoader({ label: "k3mzq7xw2a", preset: "card", format: "webp" });
     expect(loader({ src: "/photos/cat.jpg", width: 640, quality: 50 })).toBe(
-      "https://acme.phronusercontent.com/_/pr:card/w:640/plain/photos/cat.jpg@webp",
+      "https://k3mzq7xw2a.phronusercontent.com/_/pr:card/w:640/plain/photos/cat.jpg@webp",
     );
   });
 });

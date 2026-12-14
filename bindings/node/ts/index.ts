@@ -13,7 +13,7 @@ export { options } from "./options.js";
 /** Where a browser URL points: pass `baseUrl` (a custom domain) or `label`, never both. */
 export interface Target {
   baseUrl?: string;
-  /** Source label: `https://<label>.phronusercontent.com`. */
+  /** The source's label, as the console shows it: `https://<label>.phronusercontent.com`. */
   label?: string;
 }
 

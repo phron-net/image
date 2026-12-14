@@ -11,7 +11,7 @@ A named origin an Organization registers with Phron for image processing. Every 
 _Avoid_: Origin (bare), bucket (a source may point at one but is not one)
 
 **Source Label**:
-The short random identifier, lowercase letters and digits only, that the platform gives an **Image Source** for good. It names the source in its **Delivery Address** and in **API URLs**, and it is never a name the customer picks.
+The short random identifier, a lowercase letter followed by lowercase letters and digits, that the platform gives an **Image Source** for good. It names the source in its **Delivery Address** and in **API URLs**, and it is never a name the customer picks.
 _Avoid_: Source name, slug, subdomain
 
 **Delivery Address**:
@@ -132,7 +132,3 @@ In this repository, the **Core** crate. In the Phron console's code and docs, th
 - A **Public URL** names exactly one **Preset** and at most one **Public Width**.
 - An **API URL** is sent with exactly one **API Key** and is never served on a **Custom Domain**; an **Info URL** is one kind of **API URL**.
 - Every **Language Package** reaches the one **Core** through exactly one **Binding** and passes every **Conformance Vector**.
-
-## Flagged ambiguities
-
-- **Source Label** shape: the platform mints labels of lowercase letters and digits and refuses any other, but the **Core** also accepts hyphens and capitals, and every example in this repository uses a name-like label (`my-source`, `acme`). Open: should the **Core** refuse what the platform refuses, and should the examples show a label that looks minted?

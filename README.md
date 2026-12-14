@@ -32,7 +32,7 @@ once in the [console](https://console.phron.net).
 import { options, roundedExpiry, signUrl } from "@phron/image";
 
 const url = signUrl({
-  label: "my-source", // https://my-source.phronusercontent.com
+  label: "k3mzq7xw2a", // the source's label, from the console: k3mzq7xw2a.phronusercontent.com
   key: process.env.PHRON_IMAGE_KEY!,
   salt: process.env.PHRON_IMAGE_SALT!,
   options: [options.resize("fit", 800, 800), options.quality(80)],
@@ -65,13 +65,13 @@ the source's list of public widths are accepted:
 import { publicUrl } from "@phron/image";
 
 publicUrl({
-  label: "my-source",
+  label: "k3mzq7xw2a",
   preset: "card",
   width: 640,
   path: "photos/cat.jpg",
   format: "webp",
 });
-// https://my-source.phronusercontent.com/_/pr:card/w:640/plain/photos/cat.jpg@webp
+// https://k3mzq7xw2a.phronusercontent.com/_/pr:card/w:640/plain/photos/cat.jpg@webp
 ```
 
 ## API URLs
@@ -82,10 +82,10 @@ the URL; you add the header and make the request (server-side).
 ```ts
 import { apiUrl, infoUrl, options } from "@phron/image";
 
-const url = apiUrl({ label: "my-source", options: [options.width(800)], path: "photos/cat.jpg" });
+const url = apiUrl({ label: "k3mzq7xw2a", options: [options.width(800)], path: "photos/cat.jpg" });
 const res = await fetch(url, { headers: { Authorization: `Bearer ${process.env.PHRON_API_KEY}` } });
 
-const info = infoUrl({ label: "my-source", options: ["size:1"], path: "photos/cat.jpg" });
+const info = infoUrl({ label: "k3mzq7xw2a", options: ["size:1"], path: "photos/cat.jpg" });
 ```
 
 ## Options
@@ -101,7 +101,7 @@ import { options, signUrl, srcset } from "@phron/image";
 
 const widths = [320, 640, 960, 1280];
 const value = srcset(
-  (w) => signUrl({ label: "my-source", key, salt, options: [options.width(w)], path, expiresAt }),
+  (w) => signUrl({ label: "k3mzq7xw2a", key, salt, options: [options.width(w)], path, expiresAt }),
   widths,
 );
 // "https://… 320w, https://… 640w, …"
@@ -132,7 +132,7 @@ module.exports = {
 "use client";
 import { publicLoader } from "@phron/image/next";
 
-export default publicLoader({ label: "my-source", preset: "card", format: "webp" });
+export default publicLoader({ label: "k3mzq7xw2a", preset: "card", format: "webp" });
 ```
 
 `quality` is ignored: a preset fixes the quality.
@@ -150,7 +150,7 @@ export default function Page() {
   const expiresAt = roundedExpiry(24 * 3600);
   const sign = (width: number) =>
     signUrl({
-      label: "my-source",
+      label: "k3mzq7xw2a",
       key: process.env.PHRON_IMAGE_KEY!,
       salt: process.env.PHRON_IMAGE_SALT!,
       options: [options.width(width)],
@@ -187,7 +187,7 @@ export default {
     const url = image.signUrl({
       key: env.PHRON_KEY,
       salt: env.PHRON_SALT,
-      baseUrl: "https://acme.phronusercontent.com",
+      baseUrl: "https://k3mzq7xw2a.phronusercontent.com",
       options: ["w:640"],
       path: "photos/cat.jpg",
     });

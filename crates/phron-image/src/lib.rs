@@ -51,7 +51,7 @@ pub type Result<T> = std::result::Result<T, Error>;
 pub struct Target {
     /// A custom domain or other base URL, for example `https://img.example.com`.
     pub base_url: Option<String>,
-    /// A source label, which becomes `https://<label>.phronusercontent.com`.
+    /// The source's label, as the console shows it: `https://<label>.phronusercontent.com`.
     pub label: Option<String>,
 }
 
@@ -106,16 +106,16 @@ pub struct InfoParams {
     pub path: String,
 }
 
-/// A source label: letters, digits and inner hyphens.
+/// A source label as the platform gives one: a lowercase letter, then lowercase letters and
+/// digits, at most 40 characters. The platform refuses any other, so a URL built from one could
+/// never load.
 fn check_label(label: &str) -> Result<&str> {
     let bytes = label.as_bytes();
-    let edge = |b: &u8| b.is_ascii_alphanumeric();
-    let ok = !bytes.is_empty()
-        && bytes.first().is_some_and(edge)
-        && bytes.last().is_some_and(edge)
+    let ok = bytes.len() <= 40
+        && bytes.first().is_some_and(u8::is_ascii_lowercase)
         && bytes
             .iter()
-            .all(|b| b.is_ascii_alphanumeric() || *b == b'-');
+            .all(|b| b.is_ascii_lowercase() || b.is_ascii_digit());
     if ok {
         Ok(label)
     } else {
@@ -288,8 +288,10 @@ mod tests {
 
     #[test]
     fn labels() {
-        assert!(check_label("acme-1").is_ok());
-        for bad in ["", "-a", "a-", "a.b/c", "a b"] {
+        assert!(check_label("k3mzq7xw2a").is_ok());
+        assert!(check_label(&"a".repeat(40)).is_ok());
+        let too_long = "a".repeat(41);
+        for bad in ["", "my-source", "Acme", "2abc", "a.b/c", "a b", &too_long] {
             assert!(check_label(bad).is_err(), "{bad}");
         }
     }

@@ -6,7 +6,7 @@ import { writeFileSync } from "node:fs";
 
 const key = "5c8a1f0e9b7d4a3c2e6f8091a2b3c4d5e6f708192a3b4c5d6e7f8091a2b3c4d5";
 const salt = "a1b2c3d4e5f60718293a4b5c6d7e8f90";
-const base = "https://acme.phronusercontent.com";
+const base = "https://k3mzq7xw2a.phronusercontent.com";
 const enc = (p: string): string =>
   p.replace(/^\/+/, "").split("/").map(encodeURIComponent).join("/");
 const plain = (p: string, f?: string): string =>
@@ -51,7 +51,7 @@ const signCases: SignCase[] = (
 });
 signCases.push({
   name: "label and trailing slashes in baseUrl",
-  label: "acme",
+  label: "k3mzq7xw2a",
   options: ["w:1"],
   path: "a.jpg",
   signedPath: "/w:1/plain/a.jpg",
@@ -74,10 +74,10 @@ const vectors = {
   public: [
     {
       name: "preset only",
-      label: "acme",
+      label: "k3mzq7xw2a",
       preset: "card",
       path: "photos/cat.jpg",
-      url: "https://acme.phronusercontent.com/_/pr:card/plain/photos/cat.jpg",
+      url: "https://k3mzq7xw2a.phronusercontent.com/_/pr:card/plain/photos/cat.jpg",
     },
     {
       name: "width, format, custom domain",
@@ -88,43 +88,59 @@ const vectors = {
       format: "webp",
       url: "https://img.example.com/_/pr:card/w:640/plain/my%20photo.jpg@webp",
     },
+    {
+      name: "label and width",
+      label: "k3mzq7xw2a",
+      preset: "card",
+      width: 320,
+      path: "a.jpg",
+      url: "https://k3mzq7xw2a.phronusercontent.com/_/pr:card/w:320/plain/a.jpg",
+    },
+    {
+      name: "longest label (40 characters)",
+      label: `k${"0".repeat(39)}`,
+      preset: "card",
+      width: 320,
+      path: "a.jpg",
+      url: `https://k${"0".repeat(39)}.phronusercontent.com/_/pr:card/w:320/plain/a.jpg`,
+    },
   ],
   api: [
     {
       name: "options and format",
-      label: "acme",
+      label: "k3mzq7xw2a",
       options: ["rs:fit:800:800", "q:80"],
       path: "photos/cat.jpg",
       format: "webp",
-      url: "https://api.phron.net/v1/image/acme/_/rs:fit:800:800/q:80/plain/photos/cat.jpg@webp",
+      url: "https://api.phron.net/v1/image/k3mzq7xw2a/_/rs:fit:800:800/q:80/plain/photos/cat.jpg@webp",
     },
     {
       name: "no options",
-      label: "acme",
+      label: "k3mzq7xw2a",
       path: "a.jpg",
-      url: "https://api.phron.net/v1/image/acme/_/plain/a.jpg",
+      url: "https://api.phron.net/v1/image/k3mzq7xw2a/_/plain/a.jpg",
     },
     {
       name: "api host override",
-      label: "acme",
+      label: "k3mzq7xw2a",
       apiBaseUrl: "https://api.example.com/",
       path: "a.jpg",
-      url: "https://api.example.com/v1/image/acme/_/plain/a.jpg",
+      url: "https://api.example.com/v1/image/k3mzq7xw2a/_/plain/a.jpg",
     },
   ],
   info: [
     {
       name: "options",
-      label: "acme",
+      label: "k3mzq7xw2a",
       options: ["size:1", "format:1"],
       path: "a b.jpg",
-      url: "https://api.phron.net/v1/image/acme/info/size:1/format:1/plain/a%20b.jpg",
+      url: "https://api.phron.net/v1/image/k3mzq7xw2a/info/size:1/format:1/plain/a%20b.jpg",
     },
     {
       name: "no options",
-      label: "acme",
+      label: "k3mzq7xw2a",
       path: "a.jpg",
-      url: "https://api.phron.net/v1/image/acme/info/plain/a.jpg",
+      url: "https://api.phron.net/v1/image/k3mzq7xw2a/info/plain/a.jpg",
     },
   ],
   options: [
@@ -176,12 +192,32 @@ const vectors = {
       salt,
       path: "a",
       baseUrl: base,
-      label: "acme",
+      label: "k3mzq7xw2a",
     },
     { name: "invalid label", kind: "sign", key, salt, path: "a", label: "a.b/c" },
-    { name: "non-hex key", kind: "sign", key: "zz", salt, path: "a", label: "acme" },
-    { name: "zero public width", kind: "public", label: "acme", preset: "p", width: 0, path: "a" },
+    { name: "non-hex key", kind: "sign", key: "zz", salt, path: "a", label: "k3mzq7xw2a" },
+    {
+      name: "zero public width",
+      kind: "public",
+      label: "k3mzq7xw2a",
+      preset: "p",
+      width: 0,
+      path: "a",
+    },
     { name: "invalid api label", kind: "api", label: "a b", path: "a" },
+    // The platform gives every source a label of lowercase letters and digits that starts with
+    // a letter, at most 40 characters, and refuses any other.
+    { name: "label with a hyphen", kind: "sign", key, salt, path: "a", label: "my-source" },
+    {
+      name: "label with capitals",
+      kind: "public",
+      label: "Acme",
+      preset: "p",
+      width: 1,
+      path: "a",
+    },
+    { name: "label starting with a digit", kind: "public", label: "2abc", preset: "p", path: "a" },
+    { name: "label over 40 characters", kind: "api", label: "a".repeat(41), path: "a" },
   ],
 };
 writeFileSync(new URL("./vectors.json", import.meta.url), `${JSON.stringify(vectors, null, 2)}\n`);

@@ -48,4 +48,9 @@ describe("conformance vectors", () => {
       expect(() => run(c)).toThrow();
     });
   }
+  // The loader checks the label and width itself, so the public error cases pin it too.
+  for (const c of v.errors.filter((c: { kind: string }) => c.kind === "public")) {
+    it(`next loader error: ${c.name}`, () =>
+      expect(() => publicLoader(c)({ src: c.path, width: c.width ?? 1 })).toThrow());
+  }
 });

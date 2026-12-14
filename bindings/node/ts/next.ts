@@ -19,14 +19,15 @@ export interface NextImageLoaderProps {
 export interface PublicLoaderParams {
   /** A custom domain, for example `https://img.example.com`. Pass this or `label`. */
   baseUrl?: string;
-  /** Source label: `https://<label>.phronusercontent.com`. */
+  /** The source's label, as the console shows it: `https://<label>.phronusercontent.com`. */
   label?: string;
   /** Preset name. */
   preset: string;
   format?: string;
 }
 
-const LABEL = /^[a-z0-9]([a-z0-9-]*[a-z0-9])?$/i;
+// The platform's label rule, as in the core's `check_label`.
+const LABEL = /^[a-z][a-z0-9]{0,39}$/;
 
 const encodePath = (path: string): string =>
   path
@@ -54,7 +55,7 @@ function baseOf({ baseUrl, label }: Pick<PublicLoaderParams, "baseUrl" | "label"
  * ```ts
  * "use client";
  * import { publicLoader } from "@phron/image/next";
- * export default publicLoader({ label: "my-source", preset: "card" });
+ * export default publicLoader({ label: "k3mzq7xw2a", preset: "card" });
  * ```
  */
 export function publicLoader(params: PublicLoaderParams) {
