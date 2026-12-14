@@ -7,8 +7,8 @@
 
 // The one URL builder written outside the Rust core, because the native addon cannot load in a
 // browser: the `public` cases of `conformance/vectors.json` pin it to the core's output
-// (tests/conformance.test.ts). Retire it when a WebAssembly build of the core can serve browsers
-// (docs/adr/0001-rust-core-multi-language.md).
+// (tests/conformance.test.ts). It stays TypeScript: a synchronous loader cannot wait for
+// WebAssembly to load (docs/adr/0001-rust-core-multi-language.md).
 
 export interface NextImageLoaderProps {
   src: string;

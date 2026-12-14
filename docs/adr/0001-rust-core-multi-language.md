@@ -47,6 +47,9 @@ language means a second place for a signing bug.
   and Vercel Edge (a `?module` import). `verify-published.yml` runs the vectors against the
   package installed from npm in workerd, Deno 2.9 and Vercel's `edge-runtime` emulator after
   each publish; a live Deno Deploy or Vercel deployment is not tested.
-- The Next.js `publicLoader` is plain TypeScript, pinned to the core by the `public`
-  conformance vectors; it is retired once the browser entry of the WebAssembly build serves it.
+- The Next.js `publicLoader` stays plain TypeScript (decided 2026-12-14, replacing the plan to
+  retire it for a browser WebAssembly build). A `next/image` loader is synchronous, so a
+  WebAssembly core would have to load before the first render, and every browser would download
+  it for about 30 lines of string work. The `public` and public-error conformance vectors pin the
+  loader to the core's output, preset-name and width checks included.
 - `signUrl` is synchronous (it was async over Web Crypto), and the `./node` subpath is gone.
