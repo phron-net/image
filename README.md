@@ -18,9 +18,10 @@ npm install @phron/image
 
 ## Security: keys and salts stay on the server
 
-A signing key and salt can mint a valid URL for any image in the source. Keep them in server-side
-code and server-side environment variables. **Never ship them to a browser**: not in a client
-component, not in a `NEXT_PUBLIC_*` variable, not in a bundle. The same goes for API keys.
+A signing key (its key and its salt) can mint a valid URL for any image in the source. Keep both
+in server-side code and server-side environment variables. **Never ship them to a browser**: not
+in a client component, not in a `NEXT_PUBLIC_*` variable, not in a bundle. The same goes for API
+keys.
 
 ## Signed URLs
 

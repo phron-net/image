@@ -132,7 +132,7 @@ pub fn info_url(input: InfoInput) -> Result<String> {
     .map_err(fail)
 }
 
-/// Percent-encode a source path the way the URL builders do.
+/// Percent-encode an object path the way the URL builders do.
 #[napi]
 pub fn encode_path(path: String) -> String {
     core::encode_path(&path)

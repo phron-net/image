@@ -60,7 +60,7 @@ function baseOf({ baseUrl, label }: Pick<PublicLoaderParams, "baseUrl" | "label"
 export function publicLoader(params: PublicLoaderParams) {
   const base = baseOf(params);
   const suffix = params.format ? `@${encodeURIComponent(params.format)}` : "";
-  // `quality` is ignored on purpose: a preset fixes the quality, and an unsigned URL accepts
+  // `quality` is ignored on purpose: a preset fixes the quality, and a public URL accepts
   // only a preset and a width.
   return ({ src, width }: NextImageLoaderProps): string => {
     if (!Number.isInteger(width) || width <= 0)

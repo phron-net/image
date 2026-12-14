@@ -59,13 +59,13 @@ pub struct Target {
 #[derive(Debug, Clone, Default, PartialEq, Eq)]
 pub struct SignParams {
     pub target: Target,
-    /// Hex signing key, as shown once in the console. Server-side only.
+    /// The Signing Key's key, in hex, as shown once in the console. Server-side only.
     pub key: String,
-    /// Hex salt, as shown once in the console. Server-side only.
+    /// The Signing Key's salt, in hex, as shown once in the console. Server-side only.
     pub salt: String,
     /// Processing options, for example `["w:800", "q:80"]`.
     pub options: Vec<String>,
-    /// Source path, not yet encoded.
+    /// Object path inside the source, not yet encoded.
     pub path: String,
     /// Output format, written as `@<format>`.
     pub format: Option<String>,
@@ -73,7 +73,7 @@ pub struct SignParams {
     pub expires_at: Option<i64>,
 }
 
-/// Inputs of an unsigned URL for a source whose access is public.
+/// Inputs of a public URL: unsigned, for a source whose access is public.
 #[derive(Debug, Clone, Default, PartialEq, Eq)]
 pub struct PublicParams {
     pub target: Target,
@@ -150,7 +150,7 @@ fn encode_component(input: &str) -> String {
     out
 }
 
-/// Percent-encode a source path: each segment is encoded, slashes are kept, leading slashes are
+/// Percent-encode an object path: each segment is encoded, slashes are kept, leading slashes are
 /// dropped. `@` is encoded too, because an unescaped `@` starts the output format.
 pub fn encode_path(path: &str) -> String {
     path.trim_start_matches('/')

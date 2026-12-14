@@ -18,13 +18,13 @@ export interface Target {
 }
 
 export interface SignUrlParams extends Target {
-  /** Hex signing key, as shown once in the console. Server-side only. */
+  /** The Signing Key's key, in hex, as shown once in the console. Server-side only. */
   key: string;
-  /** Hex salt, as shown once in the console. Server-side only. */
+  /** The Signing Key's salt, in hex, as shown once in the console. Server-side only. */
   salt: string;
   /** Processing options, for example `[options.width(800), options.quality(80)]`. */
   options?: readonly string[];
-  /** Source path, not yet encoded. */
+  /** Object path inside the source, not yet encoded. */
   path: string;
   /** Output format, written as `@<format>`. */
   format?: string;
@@ -92,7 +92,7 @@ export function infoUrl(params: InfoUrlParams): string {
 }
 
 /**
- * Percent-encode a source path: each segment is encoded, slashes are kept, a leading slash is
+ * Percent-encode an object path: each segment is encoded, slashes are kept, a leading slash is
  * dropped. `@` is encoded too, because an unescaped `@` starts the output format.
  */
 export function encodePath(path: string): string {
