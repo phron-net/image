@@ -52,3 +52,4 @@
 
 - [abd78fb](https://github.com/phron-net/image/commit/abd78fb152255c7c7e431ff7f3d4436c30664d28) The npm package now ships its README and LICENSE, so the package page on npmjs.com shows the usage guide. — Thanks @envoi-zonhoren!
 
+
