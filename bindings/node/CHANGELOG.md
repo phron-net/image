@@ -1,5 +1,11 @@
 # @phron/image
 
+## 0.3.4 — 2026-12-14
+
+### Fixed
+
+- [a1a6941](https://github.com/phron-net/image/commit/a1a6941a19e19c82396997de284034f7658d31dc) A source label is checked the way the platform checks it: a lowercase letter, then lowercase letters and digits, at most 40 characters. A label with a hyphen or a capital letter, or one that starts with a digit, now fails with `invalid source label` when the URL is built. Before, it produced a URL that Phron could never answer. The examples use a label shaped like the one the console shows. — Thanks @envoi-zonhoren!
+
 ## 0.3.3 — 2026-12-14
 
 ### Changed
