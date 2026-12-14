@@ -38,7 +38,8 @@ language means a second place for a signing bug.
   falls back to it when no native binary loads.
 - **No second binding.** wasm-bindgen was considered and rejected: it is a second binding to
   keep in step with the napi one (napi-rs v3 announcement, "Why don't use wasm-bindgen
-  instead"). No language package is written by hand.
+  instead"). No language package reimplements the core by hand; the TypeScript surface over
+  the generated binding is written by hand on purpose (ADR 0002).
 - **Cloudflare Workers** run the WebAssembly build through napi-rs's deferred workerd loader
   (`@phron/image/workerd` with `@phron/image/wasm`), which takes a precompiled
   `WebAssembly.Module` because Workers forbid compiling WebAssembly from bytes. CI runs the
