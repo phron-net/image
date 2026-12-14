@@ -218,6 +218,16 @@ const vectors = {
     },
     { name: "label starting with a digit", kind: "public", label: "2abc", preset: "p", path: "a" },
     { name: "label over 40 characters", kind: "api", label: "a".repeat(41), path: "a" },
+    { name: "invalid info label", kind: "info", label: "a b", path: "a" },
+    // A width is a 32-bit unsigned integer in every language.
+    {
+      name: "public width above 2^32 - 1",
+      kind: "public",
+      label: "k3mzq7xw2a",
+      preset: "p",
+      width: 2 ** 32,
+      path: "a",
+    },
   ],
 };
 writeFileSync(new URL("./vectors.json", import.meta.url), `${JSON.stringify(vectors, null, 2)}\n`);

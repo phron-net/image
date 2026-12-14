@@ -51,7 +51,7 @@ jobs:
           bash "$GITHUB_WORKSPACE/.github/scripts/wait-for-npm.sh" "${VERSION#v}"
           npm i --prefer-online "@phron/image@${VERSION#v}"
           npm i -D typescript@7.1.0-beta @types/node@^26.6.6
-          cp "$GITHUB_WORKSPACE"/bindings/node/tests/published/{node.ts,tsconfig.json} .
+          cp "$GITHUB_WORKSPACE"/bindings/node/tests/published/{node.ts,run-vectors.ts,tsconfig.json} .
           ls node_modules/@phron
           test -f node_modules/@phron/image/README.md || { echo "no README in the package"; exit 1; }
       - name: Type-check against the published types
@@ -93,7 +93,7 @@ jobs:
           bash "$GITHUB_WORKSPACE/.github/scripts/wait-for-npm.sh" "${VERSION#v}"
           npm i --prefer-online "@phron/image@${VERSION#v}" esbuild@0.28.2 edge-runtime@4.0.1
           npm i -D typescript@7.1.0-beta @types/node@^26.6.6
-          cp "$GITHUB_WORKSPACE"/bindings/node/tests/published/{worker.ts,deno.ts,edge.ts,tsconfig.json} \
+          cp "$GITHUB_WORKSPACE"/bindings/node/tests/published/{worker.ts,deno.ts,edge.ts,run-vectors.ts,tsconfig.json} \
             "$GITHUB_WORKSPACE"/conformance/vectors.json .
       - name: Type-check against the published types
         working-directory: ${{ runner.temp }}/published

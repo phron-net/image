@@ -64,7 +64,8 @@ export function publicLoader(params: PublicLoaderParams) {
   // `quality` is ignored on purpose: a preset fixes the quality, and a public URL accepts
   // only a preset and a width.
   return ({ src, width }: NextImageLoaderProps): string => {
-    if (!Number.isInteger(width) || width <= 0)
+    // A width is a 32-bit unsigned integer, as in the core.
+    if (!Number.isInteger(width) || width <= 0 || width > 0xffff_ffff)
       throw new TypeError("width must be a positive integer");
     return `${base}/_/pr:${encodeURIComponent(params.preset)}/w:${width}/plain/${encodePath(src)}${suffix}`;
   };

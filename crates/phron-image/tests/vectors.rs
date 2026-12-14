@@ -1,7 +1,7 @@
 //! Runs `conformance/vectors.json`, the cases every language binding must reproduce.
 
 use phron_image::{
-    ApiParams, InfoParams, PublicParams, SignParams, Target, api_url, info_url, options,
+    ApiParams, Error, InfoParams, PublicParams, SignParams, Target, api_url, info_url, options,
     public_url, sign_url,
 };
 use serde_json::Value;
@@ -49,14 +49,23 @@ fn sign_params(v: &Value, key: &str, salt: &str) -> SignParams {
     }
 }
 
-fn public_params(v: &Value) -> PublicParams {
-    PublicParams {
+/// A width that is not a `u32` fails here, before the core, as each binding rejects it.
+fn public_params(v: &Value) -> Result<PublicParams, Error> {
+    let width = match v.get("width") {
+        None => None,
+        Some(w) => Some(
+            w.as_u64()
+                .and_then(|n| u32::try_from(n).ok())
+                .ok_or_else(|| Error::Invalid(format!("width {w} is not a u32")))?,
+        ),
+    };
+    Ok(PublicParams {
         target: target(v),
         preset: s(v, "preset").unwrap_or_default(),
-        width: v.get("width").and_then(Value::as_u64).map(|w| w as u32),
+        width,
         path: s(v, "path").unwrap_or_default(),
         format: s(v, "format"),
-    }
+    })
 }
 
 fn api_params(v: &Value) -> ApiParams {
@@ -66,6 +75,15 @@ fn api_params(v: &Value) -> ApiParams {
         options: list(v, "options"),
         path: s(v, "path").unwrap_or_default(),
         format: s(v, "format"),
+    }
+}
+
+fn info_params(v: &Value) -> InfoParams {
+    InfoParams {
+        label: s(v, "label").unwrap_or_default(),
+        api_base_url: s(v, "apiBaseUrl"),
+        options: list(v, "options"),
+        path: s(v, "path").unwrap_or_default(),
     }
 }
 
@@ -84,7 +102,7 @@ fn public_api_info_vectors() {
     let v = vectors();
     for case in v["public"].as_array().unwrap() {
         assert_eq!(
-            public_url(&public_params(case)).unwrap(),
+            public_params(case).and_then(|p| public_url(&p)).unwrap(),
             s(case, "url").unwrap()
         );
     }
@@ -92,13 +110,10 @@ fn public_api_info_vectors() {
         assert_eq!(api_url(&api_params(case)).unwrap(), s(case, "url").unwrap());
     }
     for case in v["info"].as_array().unwrap() {
-        let p = InfoParams {
-            label: s(case, "label").unwrap(),
-            api_base_url: s(case, "apiBaseUrl"),
-            options: list(case, "options"),
-            path: s(case, "path").unwrap(),
-        };
-        assert_eq!(info_url(&p).unwrap(), s(case, "url").unwrap());
+        assert_eq!(
+            info_url(&info_params(case)).unwrap(),
+            s(case, "url").unwrap()
+        );
     }
 }
 
@@ -110,15 +125,16 @@ fn error_vectors() {
         let name = s(case, "name").unwrap();
         let result = match s(case, "kind").unwrap().as_str() {
             "sign" => sign_url(&sign_params(case, &key, &salt)),
-            "public" => public_url(&public_params(case)),
+            "public" => public_params(case).and_then(|p| public_url(&p)),
             "api" => api_url(&api_params(case)),
+            "info" => info_url(&info_params(case)),
             other => panic!("unknown kind {other}"),
         };
         assert!(result.is_err(), "{name} should fail");
     }
 }
 
-fn call_option(case: &Value) -> Result<String, phron_image::Error> {
+fn call_option(case: &Value) -> Result<String, Error> {
     let args = case["args"].as_array().unwrap();
     let text = |i: usize| args[i].as_str().unwrap().to_string();
     let int = |i: usize| args[i].as_i64();
@@ -127,7 +143,7 @@ fn call_option(case: &Value) -> Result<String, phron_image::Error> {
         args[i]
             .as_u64()
             .and_then(|n| u32::try_from(n).ok())
-            .ok_or_else(|| phron_image::Error::Invalid("not an unsigned integer".into()))
+            .ok_or_else(|| Error::Invalid("not an unsigned integer".into()))
     };
     match case["call"].as_str().unwrap() {
         "resize" => options::resize(&text(0), uint(1)?, uint(2)?),

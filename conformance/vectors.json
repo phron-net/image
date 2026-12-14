@@ -324,6 +324,20 @@
       "kind": "api",
       "label": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
       "path": "a"
+    },
+    {
+      "name": "invalid info label",
+      "kind": "info",
+      "label": "a b",
+      "path": "a"
+    },
+    {
+      "name": "public width above 2^32 - 1",
+      "kind": "public",
+      "label": "k3mzq7xw2a",
+      "preset": "p",
+      "width": 4294967296,
+      "path": "a"
     }
   ]
 }
