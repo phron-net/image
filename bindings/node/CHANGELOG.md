@@ -1,5 +1,11 @@
 # @phron/image
 
+## 0.3.3 — 2026-12-14
+
+### Changed
+
+- [f69563d](https://github.com/phron-net/image/commit/f69563dc2a01ee514b965ff0c73676719d19ba65) The reference and README use the console's words: `key` and `salt` are the two halves of one signing key, and `path` is the object path inside the source. — Thanks @envoi-zonhoren!
+
 ## 0.3.2 — 2026-12-05
 
 ### Changed
