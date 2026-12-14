@@ -193,6 +193,11 @@
       "out": "pr:card"
     },
     {
+      "call": "preset",
+      "args": ["hero_2x-wide"],
+      "out": "pr:hero_2x-wide"
+    },
+    {
       "call": "expires",
       "args": [1798761600],
       "out": "exp:1798761600"
@@ -227,6 +232,14 @@
     {
       "call": "gravity",
       "args": ["bogus"]
+    },
+    {
+      "call": "preset",
+      "args": ["my card"]
+    },
+    {
+      "call": "preset",
+      "args": [""]
     }
   ],
   "roundedExpiry": [
@@ -329,6 +342,27 @@
       "name": "invalid info label",
       "kind": "info",
       "label": "a b",
+      "path": "a"
+    },
+    {
+      "name": "preset with a space",
+      "kind": "public",
+      "label": "k3mzq7xw2a",
+      "preset": "my card",
+      "path": "a"
+    },
+    {
+      "name": "preset with capitals",
+      "kind": "public",
+      "label": "k3mzq7xw2a",
+      "preset": "Card",
+      "path": "a"
+    },
+    {
+      "name": "preset over 32 characters",
+      "kind": "public",
+      "label": "k3mzq7xw2a",
+      "preset": "ppppppppppppppppppppppppppppppppp",
       "path": "a"
     },
     {

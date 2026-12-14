@@ -23,7 +23,7 @@ export const options = {
   /** `g:<gravity>[:<x offset>:<y offset>]` */
   gravity: (gravity: Gravity, xOffset?: number, yOffset?: number): string =>
     native.optionGravity(gravity, xOffset, yOffset),
-  /** `pr:<preset>` */
+  /** `pr:<preset>`. Throws unless the name is 1 to 32 lowercase letters, digits, `_` or `-`. */
   preset: (name: string): string => native.optionPreset(name),
   /** `exp:<unix seconds>` */
   expires: (unixSeconds: number): string => native.optionExpires(unixSeconds),

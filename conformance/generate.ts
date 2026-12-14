@@ -152,6 +152,7 @@ const vectors = {
     { call: "gravity", args: ["sm"], out: "g:sm" },
     { call: "gravity", args: ["noea", 5, 10], out: "g:noea:5:10" },
     { call: "preset", args: ["card"], out: "pr:card" },
+    { call: "preset", args: ["hero_2x-wide"], out: "pr:hero_2x-wide" },
     { call: "expires", args: [1798761600], out: "exp:1798761600" },
     { call: "raw", args: ["blur:3"], out: "blur:3" },
   ],
@@ -162,6 +163,8 @@ const vectors = {
     { call: "width", args: [1.5] },
     { call: "resize", args: ["bogus", 1, 1] },
     { call: "gravity", args: ["bogus"] },
+    { call: "preset", args: ["my card"] },
+    { call: "preset", args: [""] },
   ],
   roundedExpiry: [
     {
@@ -219,6 +222,28 @@ const vectors = {
     { name: "label starting with a digit", kind: "public", label: "2abc", preset: "p", path: "a" },
     { name: "label over 40 characters", kind: "api", label: "a".repeat(41), path: "a" },
     { name: "invalid info label", kind: "info", label: "a b", path: "a" },
+    // A Preset name is 1 to 32 lowercase letters, digits, `_` or `-`, as the platform accepts.
+    {
+      name: "preset with a space",
+      kind: "public",
+      label: "k3mzq7xw2a",
+      preset: "my card",
+      path: "a",
+    },
+    {
+      name: "preset with capitals",
+      kind: "public",
+      label: "k3mzq7xw2a",
+      preset: "Card",
+      path: "a",
+    },
+    {
+      name: "preset over 32 characters",
+      kind: "public",
+      label: "k3mzq7xw2a",
+      preset: "p".repeat(33),
+      path: "a",
+    },
     // A width is a 32-bit unsigned integer in every language.
     {
       name: "public width above 2^32 - 1",

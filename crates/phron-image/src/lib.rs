@@ -126,13 +126,15 @@ fn check_label(label: &str) -> Result<&str> {
 /// The browser-facing base URL, without a trailing slash.
 pub fn resolve_base_url(target: &Target) -> Result<String> {
     match (&target.base_url, &target.label) {
-        (Some(_), Some(_)) => Err(Error::invalid("pass either baseUrl or label, not both")),
+        (Some(_), Some(_)) => Err(Error::invalid(
+            "pass either a base URL or a source label, not both",
+        )),
         (Some(base), None) => Ok(base.trim_end_matches('/').to_string()),
         (None, Some(label)) => Ok(format!(
             "https://{}.phronusercontent.com",
             check_label(label)?
         )),
-        (None, None) => Err(Error::invalid("baseUrl or label is required")),
+        (None, None) => Err(Error::invalid("a base URL or a source label is required")),
     }
 }
 
@@ -168,7 +170,8 @@ fn plain_segment(path: &str, format: Option<&str>) -> String {
     }
 }
 
-/// Join option strings and the plain segment into a path with a leading slash.
+/// The URL grammar every builder shares: `/<options>/plain/<encoded path>[@<format>]`, with a
+/// leading slash. Empty option strings are dropped.
 fn build_path(options: &[String], path: &str, format: Option<&str>) -> String {
     let mut segments: Vec<String> = options.iter().filter(|o| !o.is_empty()).cloned().collect();
     segments.push(plain_segment(path, format));
@@ -226,12 +229,12 @@ pub fn sign_url(params: &SignParams) -> Result<String> {
 /// `<base>/_/pr:<preset>[/w:<width>]/plain/<path>[@<format>]`.
 pub fn public_url(params: &PublicParams) -> Result<String> {
     let base = resolve_base_url(&params.target)?;
-    let mut opts = vec![format!("pr:{}", encode_component(&params.preset))];
+    let mut opts = vec![options::preset(&params.preset)?];
     if let Some(width) = params.width {
         if width == 0 {
             return Err(Error::invalid("width must be a positive integer"));
         }
-        opts.push(format!("w:{width}"));
+        opts.push(options::width(width));
     }
     Ok(format!(
         "{base}/_{}",
@@ -239,37 +242,33 @@ pub fn public_url(params: &PublicParams) -> Result<String> {
     ))
 }
 
-fn api_base(over: &Option<String>) -> String {
-    over.as_deref()
-        .unwrap_or(API_BASE_URL)
-        .trim_end_matches('/')
-        .to_string()
+/// `<API host>/v1/image/<label>/<kind><path>`, where `kind` is `_` for an image or `info`.
+fn api_path(api_base_url: Option<&str>, label: &str, kind: &str, path: String) -> Result<String> {
+    let base = api_base_url.unwrap_or(API_BASE_URL).trim_end_matches('/');
+    Ok(format!(
+        "{base}/v1/image/{}/{kind}{path}",
+        check_label(label)?
+    ))
 }
 
 /// Build an API URL: `https://api.phron.net/v1/image/<label>/_/<options>/plain/<path>`.
 pub fn api_url(params: &ApiParams) -> Result<String> {
-    let mut segments = vec!["_".to_string()];
-    segments.extend(params.options.iter().filter(|o| !o.is_empty()).cloned());
-    segments.push(plain_segment(&params.path, params.format.as_deref()));
-    Ok(format!(
-        "{}/v1/image/{}/{}",
-        api_base(&params.api_base_url),
-        check_label(&params.label)?,
-        segments.join("/")
-    ))
+    api_path(
+        params.api_base_url.as_deref(),
+        &params.label,
+        "_",
+        build_path(&params.options, &params.path, params.format.as_deref()),
+    )
 }
 
 /// Build an info URL: `https://api.phron.net/v1/image/<label>/info/<info options>/plain/<path>`.
 pub fn info_url(params: &InfoParams) -> Result<String> {
-    let mut segments = vec!["info".to_string()];
-    segments.extend(params.options.iter().filter(|o| !o.is_empty()).cloned());
-    segments.push(plain_segment(&params.path, None));
-    Ok(format!(
-        "{}/v1/image/{}/{}",
-        api_base(&params.api_base_url),
-        check_label(&params.label)?,
-        segments.join("/")
-    ))
+    api_path(
+        params.api_base_url.as_deref(),
+        &params.label,
+        "info",
+        build_path(&params.options, &params.path, None),
+    )
 }
 
 #[cfg(test)]
@@ -293,6 +292,18 @@ mod tests {
         let too_long = "a".repeat(41);
         for bad in ["", "my-source", "Acme", "2abc", "a.b/c", "a b", &too_long] {
             assert!(check_label(bad).is_err(), "{bad}");
+        }
+    }
+
+    #[test]
+    fn presets() {
+        let longest = "p".repeat(32);
+        for good in ["card", "hero_2x", "a-b", &longest] {
+            assert_eq!(options::preset(good).unwrap(), format!("pr:{good}"));
+        }
+        let too_long = "p".repeat(33);
+        for bad in ["", "Card", "my card", "a/b", "a:b", &too_long] {
+            assert!(options::preset(bad).is_err(), "{bad}");
         }
     }
 

@@ -51,9 +51,17 @@ pub fn gravity(gravity: &str, offsets: Option<(i32, i32)>) -> Result<String> {
     })
 }
 
-/// `pr:<preset>`
-pub fn preset(name: &str) -> String {
-    format!("pr:{name}")
+/// `pr:<preset>`. A Preset name is 1 to 32 lowercase letters, digits, `_` or `-`, the names the
+/// platform accepts, so it never needs percent-encoding.
+pub fn preset(name: &str) -> Result<String> {
+    let ok = (1..=32).contains(&name.len())
+        && name
+            .bytes()
+            .all(|b| b.is_ascii_lowercase() || b.is_ascii_digit() || matches!(b, b'_' | b'-'));
+    if !ok {
+        return Err(Error::invalid(format!("invalid preset name: {name:?}")));
+    }
+    Ok(format!("pr:{name}"))
 }
 
 /// `exp:<unix seconds>`
@@ -74,7 +82,7 @@ pub fn raw(option: &str) -> String {
 pub fn rounded_expiry(now_seconds: u64, ttl_seconds: u64, bucket_seconds: u64) -> Result<u64> {
     if ttl_seconds == 0 || bucket_seconds == 0 {
         return Err(Error::invalid(
-            "ttlSeconds and bucketSeconds must be positive",
+            "the TTL and the expiry bucket must be positive",
         ));
     }
     let target = now_seconds.saturating_add(ttl_seconds);

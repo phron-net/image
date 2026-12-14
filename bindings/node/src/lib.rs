@@ -188,8 +188,8 @@ pub fn option_gravity(
 }
 
 #[napi]
-pub fn option_preset(name: String) -> String {
-    core::options::preset(&name)
+pub fn option_preset(name: String) -> Result<String> {
+    core::options::preset(&name).map_err(fail)
 }
 
 #[napi]

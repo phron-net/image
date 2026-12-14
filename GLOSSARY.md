@@ -31,7 +31,7 @@ An **Image Source** whose **Access** is public. It answers **Public URLs** besid
 _Avoid_: Unsigned source, open source, anonymous source
 
 **Preset**:
-A named bundle of **Processing Options** kept on an **Image Source**, which a URL names as `pr:<name>` instead of spelling the options out.
+A named bundle of **Processing Options** kept on an **Image Source**, which a URL names as `pr:<name>` instead of spelling the options out. Its name is 1 to 32 lowercase letters, digits, `_` or `-`; the SDK refuses any other name, as the platform does.
 _Avoid_: Named transformation, variant, template
 
 **Public Width**:

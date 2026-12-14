@@ -156,7 +156,7 @@ fn call_option(case: &Value) -> Result<String, Error> {
                 (args.len() == 3).then(|| (int(1).unwrap() as i32, int(2).unwrap() as i32));
             options::gravity(&text(0), offsets)
         }
-        "preset" => Ok(options::preset(&text(0))),
+        "preset" => options::preset(&text(0)),
         "expires" => Ok(options::expires(args[0].as_u64().unwrap())),
         "raw" => Ok(options::raw(&text(0))),
         other => panic!("unknown option helper {other}"),

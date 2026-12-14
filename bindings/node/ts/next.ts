@@ -26,8 +26,10 @@ export interface PublicLoaderParams {
   format?: string;
 }
 
-// The platform's label rule, as in the core's `check_label`.
+// The platform's label and preset name rules, as in the core's `check_label` and
+// `options::preset`.
 const LABEL = /^[a-z][a-z0-9]{0,39}$/;
+const PRESET = /^[a-z0-9_-]{1,32}$/;
 
 const encodePath = (path: string): string =>
   path
@@ -60,6 +62,8 @@ function baseOf({ baseUrl, label }: Pick<PublicLoaderParams, "baseUrl" | "label"
  */
 export function publicLoader(params: PublicLoaderParams) {
   const base = baseOf(params);
+  if (!PRESET.test(params.preset))
+    throw new TypeError(`invalid preset name: ${JSON.stringify(params.preset)}`);
   const suffix = params.format ? `@${encodeURIComponent(params.format)}` : "";
   // `quality` is ignored on purpose: a preset fixes the quality, and a public URL accepts
   // only a preset and a width.
@@ -67,6 +71,6 @@ export function publicLoader(params: PublicLoaderParams) {
     // A width is a 32-bit unsigned integer, as in the core.
     if (!Number.isInteger(width) || width <= 0 || width > 0xffff_ffff)
       throw new TypeError("width must be a positive integer");
-    return `${base}/_/pr:${encodeURIComponent(params.preset)}/w:${width}/plain/${encodePath(src)}${suffix}`;
+    return `${base}/_/pr:${params.preset}/w:${width}/plain/${encodePath(src)}${suffix}`;
   };
 }
